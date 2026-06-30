@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Geschäftsdeutsch · 商务德语</title>
+<style>
+  :root {
+    --blue: #2563EB;
+    --blue-light: #EFF6FF;
+    --blue-mid: #BFDBFE;
+    --green: #16A34A;
+    --green-light: #F0FDF4;
+    --green-mid: #BBF7D0;
+    --red: #DC2626;
+    --red-light: #FEF2F2;
+    --red-mid: #FECACA;
+    --purple: #7C3AED;
+    --purple-light: #F5F3FF;
+    --amber: #D97706;
+    --amber-light: #FFFBEB;
+    --gray-50: #F9FAFB;
+    --gray-100: #F3F4F6;
+    --gray-200: #E5E7EB;
+    --gray-300: #D1D5DB;
+    --gray-400: #9CA3AF;
+    --gray-500: #6B7280;
+    --gray-700: #374151;
+    --gray-900: #111827;
+    --white: #FFFFFF;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    background: #F0F4FF;
+    min-height: 100vh;
+    color: var(--gray-900);
+    overflow-x: hidden;
+  }
+
+  /* ── App Shell ── */
+  .app-shell {
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: #F0F4FF;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%);
+    padding: 48px 20px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: 30%;
+    width: 80px; height: 80px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .header-flag { font-size: 32px; margin-bottom: 6px; display: block; }
+  .header-title { font-size: 22px; font-weight: 700; color: #fff; letter-spacing: -0.3px; }
+  .header-sub { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 3px; }
+  .header-progress { margin-top: 16px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.7); margin-bottom: 6px; }
+  .progress-track { background: rgba(255,255,255,0.2); border-radius: 4px; height: 5px; overflow: hidden; }
+  .progress-fill { background: #fff; height: 5px; border-radius: 4px; transition: width 0.5s cubic-bezier(0.4,0,0.2,1); width: 0%; }
+
+  /* ── Bottom Nav ── */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 100%; max-width: 430px;
+    background: var(--white);
+    border-top: 1px solid var(--gray-200);
+    display: flex;
+    z-index: 100;
+    padding-bottom: env(safe-area-inset-bottom, 8px);
+  }
+  .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 8px 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: none;
+    background: none;
+    font-family: inherit;
+  }
+  .nav-icon { font-size: 22px; margin-bottom: 2px; transition: transform 0.2s; }
+  .nav-label { font-size: 11px; color: var(--gray-400); font-weight: 500; }
+  .nav-item.active .nav-label { color: var(--blue); }
+  .nav-item.active .nav-icon { transform: scale(1.15); }
+
+  /* ── Content Area ── */
+  .content {
+    flex: 1;
+    padding: 16px 16px 90px;
+    overflow-y: auto;
+  }
+
+  /* ── Sections ── */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── Scene Pills ── */
+  .scene-row {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 16px;
+    scrollbar-width: none;
+  }
+  .scene-row::-webkit-scrollbar { display: none; }
+  .scene-pill {
+    flex-shrink: 0;
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1.5px solid var(--gray-200);
+    background: var(--white);
+    color: var(--gray-500);
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .scene-pill.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: var(--white);
+    box-shadow: 0 2px 8px rgba(37,99,235,0.3);
+  }
+
+  /* ── Stats Row ── */
+  .stats-row { display: flex; gap: 10px; margin-bottom: 16px; }
+  .stat-box {
+    flex: 1;
+    background: var(--white);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+  }
+  .stat-num { font-size: 24px; font-weight: 700; color: var(--gray-900); }
+  .stat-num.green { color: var(--green); }
+  .stat-num.red { color: var(--red); }
+  .stat-label { font-size: 11px; color: var(--gray-400); margin-top: 2px; }
+
+  /* ── Flashcard ── */
+  .card-scene {
+    perspective: 1200px;
+    height: 240px;
+    margin-bottom: 16px;
+    cursor: pointer;
+  }
+  .card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
+  }
+  .card-inner.flipped { transform: rotateY(180deg); }
+  .card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 24px;
+    box-shadow: var(--shadow-md);
+  }
+  .card-front { background: var(--white); }
+  .card-back {
+    background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+    transform: rotateY(180deg);
+  }
+  .card-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 14px;
+  }
+  .card-word {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--gray-900);
+    text-align: center;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .card-pos {
+    font-size: 13px;
+    color: var(--gray-400);
+    margin-bottom: 0;
+  }
+  .card-tap-hint {
+    position: absolute;
+    bottom: 18px;
+    font-size: 12px;
+    color: var(--gray-300);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .card-translation {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--blue);
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .card-example {
+    font-size: 13px;
+    color: var(--gray-500);
+    text-align: center;
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  /* ── Card Nav ── */
+  .card-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .card-nav-btn {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 1.5px solid var(--gray-200);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.15s;
+    color: var(--gray-700);
+  }
+  .card-nav-btn:active { transform: scale(0.92); }
+  .card-counter {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gray-500);
+  }
+
+  /* ── Mark Buttons ── */
+  .mark-row { display: flex; gap: 10px; }
+  .mark-btn {
+    flex: 1;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: var(--shadow-sm);
+  }
+  .mark-btn:active { transform: scale(0.96); }
+  .mark-known { background: var(--green-light); color: var(--green); border: 1.5px solid var(--green-mid); }
+  .mark-unknown { background: var(--red-light); color: var(--red); border: 1.5px solid var(--red-mid); }
+
+  /* ── Grammar ── */
+  .grammar-dots {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .g-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--gray-200);
+    transition: all 0.2s;
+  }
+  .g-dot.current { background: var(--blue); transform: scale(1.2); }
+  .g-dot.correct { background: var(--green); }
+  .g-dot.wrong { background: var(--red); }
+
+  .grammar-tags { display: flex; gap: 6px; margin-bottom: 12px; }
+  .g-tag {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .g-tag-b1 { background: var(--green-light); color: var(--green); }
+  .g-tag-b2 { background: var(--purple-light); color: var(--purple); }
+  .g-tag-type { background: var(--gray-100); color: var(--gray-500); }
+
+  .grammar-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-md);
+  }
+  .q-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--gray-900);
+    margin-bottom: 18px;
+  }
+  .q-blank {
+    display: inline-block;
+    border-bottom: 2.5px solid var(--blue);
+    min-width: 70px;
+    margin: 0 3px;
+    vertical-align: bottom;
+    color: var(--blue);
+    font-weight: 600;
+  }
+  .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .opt-btn {
+    padding: 13px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    border: 1.5px solid var(--gray-200);
+    background: var(--gray-50);
+    color: var(--gray-700);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+    font-family: inherit;
+  }
+  .opt-btn:active:not(.disabled) { transform: scale(0.97); }
+  .opt-btn.selected { background: var(--blue-light); border-color: var(--blue-mid); color: var(--blue); }
+  .opt-btn.correct { background: var(--green-light); border-color: var(--green-mid); color: var(--green); }
+  .opt-btn.wrong { background: var(--red-light); border-color: var(--red-mid); color: var(--red); }
+  .opt-btn.disabled { cursor: not-allowed; }
+
+  .fill-wrap { position: relative; }
+  .fill-inp {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--gray-200);
+    background: var(--gray-50);
+    font-size: 16px;
+    color: var(--gray-900);
+    font-family: inherit;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .fill-inp:focus { border-color: var(--blue); background: var(--blue-light); }
+  .fill-inp.correct { border-color: var(--green); background: var(--green-light); color: var(--green); }
+  .fill-inp.wrong { border-color: var(--red); background: var(--red-light); color: var(--red); }
+
+  .feedback-box {
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    line-height: 1.6;
+    display: none;
+  }
+  .feedback-box.show { display: block; }
+  .feedback-box.correct { background: var(--green-light); color: #14532D; border: 1px solid var(--green-mid); }
+  .feedback-box.wrong { background: var(--red-light); color: #7F1D1D; border: 1px solid var(--red-mid); }
+  .fb-answer { font-weight: 700; display: block; margin-bottom: 4px; }
+  .fb-tip { font-size: 13px; opacity: 0.85; }
+
+  /* ── Action Buttons ── */
+  .action-row { display: flex; gap: 10px; }
+  .btn-skip {
+    padding: 14px 20px;
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-weight: 600;
+    border: 1.5px solid var(--gray-200);
+    background: var(--white);
+    color: var(--gray-500);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .btn-main {
+    flex: 1;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    background: var(--blue);
+    color: var(--white);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+    box-shadow: 0 3px 12px rgba(37,99,235,0.3);
+  }
+  .btn-main:active { transform: scale(0.97); }
+  .btn-skip:active { transform: scale(0.97); }
+
+  /* ── Stats Section ── */
+  .overview-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-md);
+  }
+  .overview-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gray-700);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .big-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 16px; }
+  .big-stat-box {
+    background: var(--gray-50);
+    border-radius: var(--radius-sm);
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .big-stat-num { font-size: 26px; font-weight: 800; color: var(--gray-900); }
+  .big-stat-label { font-size: 11px; color: var(--gray-400); margin-top: 3px; }
+
+  .progress-item { margin-bottom: 12px; }
+  .progress-item-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+  .progress-item-name { color: var(--gray-700); font-weight: 500; }
+  .progress-item-val { color: var(--gray-400); }
+  .progress-track2 { background: var(--gray-100); border-radius: 4px; height: 6px; overflow: hidden; }
+  .progress-bar2 { height: 6px; border-radius: 4px; background: linear-gradient(90deg, #2563EB, #60A5FA); transition: width 0.6s cubic-bezier(0.4,0,0.2,1); }
+
+  .coverage-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: 14px;
+  }
+  .coverage-item:last-child { border-bottom: none; }
+  .coverage-name { color: var(--gray-700); }
+  .coverage-badge {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .badge-done { background: var(--blue-light); color: var(--blue); }
+  .badge-pending { background: var(--gray-100); color: var(--gray-400); }
+
+  /* ── Finish Screen ── */
+  .finish-screen {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+  }
+  .finish-emoji { font-size: 48px; margin-bottom: 16px; }
+  .finish-title { font-size: 20px; font-weight: 700; color: var(--gray-900); margin-bottom: 8px; }
+  .finish-sub { font-size: 14px; color: var(--gray-500); margin-bottom: 24px; }
+  .btn-restart {
+    width: 100%;
+    padding: 15px;
+    border-radius: var(--radius-md);
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    background: var(--blue);
+    color: var(--white);
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 3px 12px rgba(37,99,235,0.3);
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- Header -->
+  <div class="header">
+    <span class="header-flag">🇩🇪</span>
+    <div class="header-title">Geschäftsdeutsch</div>
+    <div class="header-sub">商务德语学习 · B1–B2 级别</div>
+    <div class="header-progress">
+      <div class="progress-label">
+        <span>学习进度</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+
+    <!-- VOCAB -->
+    <div class="section active" id="sec-vocab">
+      <div class="scene-row" id="sceneRow"></div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-num" id="v-total">0</div><div class="stat-label">本组词汇</div></div>
+        <div class="stat-box"><div class="stat-num green" id="v-known">0</div><div class="stat-label">已掌握</div></div>
+        <div class="stat-box"><div class="stat-num red" id="v-unknown">0</div><div class="stat-label">待复习</div></div>
+      </div>
+      <div class="card-scene" onclick="flipCard()">
+        <div class="card-inner" id="cardInner">
+          <div class="card-face card-front">
+            <div class="card-eyebrow">Deutsch</div>
+            <div class="card-word" id="cde"></div>
+            <div class="card-pos" id="ctype"></div>
+            <div class="card-tap-hint">点击翻转查看翻译 ↕</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-eyebrow">中文翻译</div>
+            <div class="card-translation" id="czh"></div>
+            <div class="card-example" id="cex"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-nav">
+        <button class="card-nav-btn" onclick="prevCard()">‹</button>
+        <span class="card-counter" id="cardCtr">1 / 1</span>
+        <button class="card-nav-btn" onclick="nextCard()">›</button>
+      </div>
+      <div class="mark-row">
+        <button class="mark-btn mark-unknown" onclick="markCard(false)">✗ 还需练习</button>
+        <button class="mark-btn mark-known" onclick="markCard(true)">✓ 已掌握</button>
+      </div>
+    </div>
+
+    <!-- GRAMMAR -->
+    <div class="section" id="sec-grammar">
+      <div class="grammar-dots" id="gDots"></div>
+      <div class="grammar-tags" id="gTags"></div>
+      <div class="grammar-card" id="gCard">
+        <div class="q-text" id="qText"></div>
+        <div id="answerArea"></div>
+        <div class="feedback-box" id="fbBox"></div>
+      </div>
+      <div class="action-row">
+        <button class="btn-skip" onclick="skipQ()">跳过</button>
+        <button class="btn-main" id="mainBtn" onclick="submitQ()">确认答案</button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="section" id="sec-stats">
+      <div class="overview-card">
+        <div class="overview-title">📊 学习概览</div>
+        <div class="big-stats">
+          <div class="big-stat-box"><div class="big-stat-num" id="st-v">0</div><div class="big-stat-label">词汇已掌握</div></div>
+          <div class="big-stat-box"><div class="big-stat-num" id="st-g">0</div><div class="big-stat-label">语法答对</div></div>
+          <div class="big-stat-box"><div class="big-stat-num" id="st-a">—</div><div class="big-stat-label">语法正确率</div></div>
+        </div>
+        <div id="vocabBars"></div>
+      </div>
+      <div class="overview-card">
+        <div class="overview-title">✏️ 语法知识点</div>
+        <div id="grammarCov"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('vocab')" id="nav-vocab">
+      <span class="nav-icon">📚</span>
+      <span class="nav-label">词汇</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('grammar')" id="nav-grammar">
+      <span class="nav-icon">✏️</span>
+      <span class="nav-label">语法</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('stats')" id="nav-stats">
+      <span class="nav-icon">📊</span>
+      <span class="nav-label">进度</span>
+    </button>
+  </nav>
+</div>
+
+<script>
+const vocabData = {
+  "会议": [
+    { de: "die Tagesordnung", type: "名词 f.", zh: "议程", ex: "Können wir die Tagesordnung besprechen?" },
+    { de: "der Beschluss", type: "名词 m.", zh: "决议 / 决定", ex: "Ein Beschluss wurde einstimmig gefasst." },
+    { de: "das Protokoll", type: "名词 n.", zh: "会议记录", ex: "Wer schreibt heute das Protokoll?" },
+    { de: "vertagen", type: "动词", zh: "推迟 / 延期会议", ex: "Die Sitzung wurde auf nächste Woche vertagt." },
+    { de: "abstimmen", type: "动词", zh: "表决", ex: "Wir sollten jetzt darüber abstimmen." },
+    { de: "der Vorsitzende", type: "名词 m.", zh: "主持人 / 主席", ex: "Der Vorsitzende eröffnet die Sitzung." },
+    { de: "zum Wort melden", type: "短语", zh: "请求发言", ex: "Darf ich mich kurz zum Wort melden?" },
+    { de: "auf dem Tisch liegen", type: "短语", zh: "待讨论 / 摆在桌面", ex: "Das Angebot liegt bereits auf dem Tisch." }
+  ],
+  "商务邮件": [
+    { de: "anbei übersenden", type: "短语", zh: "随附发送", ex: "Anbei übersende ich Ihnen den Vertrag." },
+    { de: "Bezug nehmen auf", type: "短语", zh: "参考 / 就…而言", ex: "Bezug nehmend auf Ihr Schreiben vom 5. Mai..." },
+    { de: "in Erwartung Ihrer Antwort", type: "短语", zh: "期待您的回复", ex: "In Erwartung Ihrer Antwort verbleibe ich..." },
+    { de: "mit freundlichen Grüßen", type: "短语", zh: "此致敬礼（正式结语）", ex: "Mit freundlichen Grüßen, Thomas Müller" },
+    { de: "zur Kenntnis nehmen", type: "短语", zh: "知悉 / 注意到", ex: "Ich nehme Ihre Bedenken zur Kenntnis." },
+    { de: "sich beziehen auf", type: "短语", zh: "涉及 / 关于", ex: "Meine Anfrage bezieht sich auf Ihre Angebote." },
+    { de: "rückmelden", type: "动词", zh: "回复 / 反馈", ex: "Bitte melden Sie sich bis Freitag zurück." },
+    { de: "das Anliegen", type: "名词 n.", zh: "事项 / 请求", ex: "Ich wende mich mit einem dringenden Anliegen an Sie." }
+  ],
+  "谈判": [
+    { de: "verhandeln", type: "动词", zh: "谈判", ex: "Wir verhandeln über die Konditionen." },
+    { de: "das Entgegenkommen", type: "名词 n.", zh: "让步 / 妥协", ex: "Das ist ein großes Entgegenkommen unsererseits." },
+    { de: "auf Einigung zielen", type: "短语", zh: "寻求共识", ex: "Beide Seiten zielen auf eine Einigung." },
+    { de: "der Spielraum", type: "名词 m.", zh: "谈判空间 / 余地", ex: "Wir haben noch etwas Spielraum beim Preis." },
+    { de: "die Bedingung", type: "名词 f.", zh: "条件", ex: "Das ist eine unserer Hauptbedingungen." },
+    { de: "bestehen auf", type: "动词", zh: "坚持", ex: "Wir bestehen auf einer schriftlichen Zusage." },
+    { de: "einen Kompromiss finden", type: "短语", zh: "寻求妥协", ex: "Können wir einen Kompromiss finden?" },
+    { de: "das Gegenangebot", type: "名词 n.", zh: "反报价 / 还盘", ex: "Wir werden ein Gegenangebot unterbreiten." }
+  ],
+  "差旅": [
+    { de: "die Dienstreise", type: "名词 f.", zh: "出差", ex: "Ich bin nächste Woche auf Dienstreise." },
+    { de: "abrechnen", type: "动词", zh: "报销", ex: "Können Sie die Ausgaben abrechnen?" },
+    { de: "buchen", type: "动词", zh: "预订", ex: "Ich möchte ein Zimmer buchen." },
+    { de: "die Spesenabrechnung", type: "名词 f.", zh: "差旅费报销单", ex: "Bitte reichen Sie die Spesenabrechnung ein." },
+    { de: "das Tagesgeld", type: "名词 n.", zh: "出差日补贴", ex: "Das Tagesgeld beträgt 28 Euro." },
+    { de: "stornieren", type: "动词", zh: "取消（预订）", ex: "Ich muss meinen Flug leider stornieren." },
+    { de: "die Übernachtungspauschale", type: "名词 f.", zh: "住宿定额补贴", ex: "Die Übernachtungspauschale wird erstattet." },
+    { de: "einchecken", type: "动词", zh: "入住 / 办理登机", ex: "Wir checken um 15 Uhr ein." }
+  ]
+};
+
+const grammarData = [
+  { level:"B1", type:"Konjunktiv II", question:"Wenn wir früher angefangen <u class='q-blank'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>, wäre das Projekt schon fertig.", options:["hätten","haben","hätte","hatten"], correct:0, feedback:"✓ Konjunktiv II 过去式（不可实现条件句）：haben → hätten。", tip:"表达过去反事实假设时，从句用 „hätten/wären + Partizip II"。" },
+  { level:"B2", type:"Passiv", question:"Der Vertrag <u class='q-blank'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u> gestern von beiden Parteien unterzeichnet.", options:["wurde","wird","worden","hat"], correct:0, feedback:"✓ 过去被动语态（Vorgangspassiv Präteritum）：wurde + Partizip II。", tip:"Präteritum Passiv = wurde/wurden + Partizip II，常用于书面语报告中。" },
+  { level:"B1", type:"Präpositionen", question:"Wir einigen uns ___ einen Preisnachlass von 5 Prozent.", fill:true, correct_answer:"auf", feedback:"✓ sich einigen 搭配介词 auf（第四格），就某事达成一致。", tip:"sich einigen auf + Akk. — 商务谈判高频用语。" },
+  { level:"B2", type:"Relativsatz", question:"Das ist der Ansprechpartner, <u class='q-blank'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u> ich Ihnen empfohlen habe.", options:["den","der","dem","dessen"], correct:0, feedback:"✓ Ansprechpartner 阳性名词，关系从句中作宾语（Akk.），用 „den"。", tip:"关系代词格的选择取决于：先行词的性 + 从句中的语法功能。" },
+  { level:"B1", type:"Modalverben", question:"Die Unterlagen ___ bis Montag eingereicht werden.", fill:true, correct_answer:"müssen", feedback:"✓ müssen 表示强制性义务（有外部规定要求）。", tip:"müssen（外部义务）vs sollen（他人要求）vs dürfen（许可）— 语境决定选择。" },
+  { level:"B2", type:"Genitiv", question:"Trotz <u class='q-blank'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u> Verzögerung konnten wir den Termin einhalten.", options:["der","die","dem","den"], correct:0, feedback:"✓ trotz 支配第二格（Genitiv），Verzögerung 阴性，第二格定冠词为 „der"。", tip:"trotz, wegen, während, aufgrund 都支配 Genitiv — 商务书面语必掌握。" },
+  { level:"B2", type:"Infinitiv", question:"Wir bitten Sie, den Bericht bis Freitag <u class='q-blank'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>.", options:["einzureichen","einreichen","zu einreichen","einzureichen zu"], correct:0, feedback:"✓ bitten + zu + Infinitiv，可分动词：前缀 + zu + 词根 = einzureichen。", tip:"可分动词 zu-不定式：前缀 + zu + 动词词根（einreichen → einzureichen）。" },
+  { level:"B1", type:"Indirekte Rede", question:"Er sagt, er ___ an dem Meeting nicht teilnehmen.", fill:true, correct_answer:"könne", feedback:"✓ 间接引语使用 Konjunktiv I（können → könne）。", tip:"Konjunktiv I 用于间接引语，könne 是 können 的 Konjunktiv I 第三人称单数形式。" }
+];
+
+// State
+let scene = "会议", cardIdx = 0, flipped = false;
+let knownCards = {};
+let qIdx = 0, answered = new Array(grammarData.length).fill(null);
+let gCorrect = 0, gTotal = 0, selectedOpt = -1;
+let qDone = false;
+
+// ── Vocab ──
+function initVocab() {
+  const row = document.getElementById('sceneRow');
+  row.innerHTML = Object.keys(vocabData).map(s =>
+    `<button class="scene-pill${s===scene?' active':''}" onclick="switchScene('${s}')">${s}</button>`
+  ).join('');
+  loadCard();
+  updateVStats();
+}
+
+function switchScene(s) {
+  scene = s; cardIdx = 0; flipped = false;
+  document.getElementById('cardInner').classList.remove('flipped');
+  document.querySelectorAll('.scene-pill').forEach(b => b.classList.toggle('active', b.textContent===s));
+  loadCard(); updateVStats();
+}
+
+function loadCard() {
+  const c = vocabData[scene][cardIdx];
+  document.getElementById('cde').textContent = c.de;
+  document.getElementById('ctype').textContent = c.type;
+  document.getElementById('czh').textContent = c.zh;
+  document.getElementById('cex').textContent = '„' + c.ex + '"';
+  document.getElementById('cardCtr').textContent = `${cardIdx+1} / ${vocabData[scene].length}`;
+  updateProgress();
+}
+
+function flipCard() {
+  flipped = !flipped;
+  document.getElementById('cardInner').classList.toggle('flipped', flipped);
+}
+
+function prevCard() {
+  const len = vocabData[scene].length;
+  cardIdx = (cardIdx - 1 + len) % len;
+  flipped = false;
+  document.getElementById('cardInner').classList.remove('flipped');
+  loadCard();
+}
+
+function nextCard() {
+  const len = vocabData[scene].length;
+  cardIdx = (cardIdx + 1) % len;
+  flipped = false;
+  document.getElementById('cardInner').classList.remove('flipped');
+  loadCard();
+}
+
+function markCard(known) {
+  knownCards[`${scene}-${cardIdx}`] = known;
+  updateVStats(); nextCard();
+}
+
+function updateVStats() {
+  const cards = vocabData[scene];
+  let known=0, unknown=0;
+  cards.forEach((_,i) => {
+    const k = knownCards[`${scene}-${i}`];
+    if (k===true) known++; else if (k===false) unknown++;
+  });
+  document.getElementById('v-total').textContent = cards.length;
+  document.getElementById('v-known').textContent = known;
+  document.getElementById('v-unknown').textContent = unknown;
+}
+
+// ── Grammar ──
+function initGrammar() {
+  qIdx = 0; answered = new Array(grammarData.length).fill(null);
+  gCorrect = 0; gTotal = 0; qDone = false; selectedOpt = -1;
+  renderQ();
+}
+
+function renderQ() {
+  if (qIdx >= grammarData.length) { showFinish(); return; }
+  qDone = false; selectedOpt = -1;
+  const q = grammarData[qIdx];
+  document.getElementById('gTags').innerHTML =
+    `<span class="g-tag ${q.level==='B1'?'g-tag-b1':'g-tag-b2'}">${q.level}</span><span class="g-tag g-tag-type">${q.type}</span>`;
+  document.getElementById('qText').innerHTML = q.question;
+  document.getElementById('fbBox').className = 'feedback-box';
+  document.getElementById('fbBox').innerHTML = '';
+  const mainBtn = document.getElementById('mainBtn');
+  mainBtn.textContent = '确认答案'; mainBtn.onclick = submitQ;
+
+  const area = document.getElementById('answerArea');
+  if (q.fill) {
+    area.innerHTML = `<input class="fill-inp" id="fillInp" placeholder="输入正确形式...">`;
+    setTimeout(() => { const el=document.getElementById('fillInp'); if(el) el.focus(); }, 50);
+  } else {
+    area.innerHTML = `<div class="options-grid">${q.options.map((o,i)=>
+      `<button class="opt-btn" id="opt${i}" onclick="pickOpt(${i})">${o}</button>`
+    ).join('')}</div>`;
+  }
+  renderDots();
+}
+
+function renderDots() {
+  document.getElementById('gDots').innerHTML = grammarData.map((_,i) => {
+    let cls = 'g-dot';
+    if (answered[i]===true) cls += ' correct';
+    else if (answered[i]===false) cls += ' wrong';
+    else if (i===qIdx) cls += ' current';
+    return `<div class="${cls}"></div>`;
+  }).join('');
+}
+
+function pickOpt(i) {
+  if (qDone) return;
+  selectedOpt = i;
+  document.querySelectorAll('.opt-btn').forEach((b,idx) => {
+    b.classList.toggle('selected', idx===i);
+  });
+}
+
+function submitQ() {
+  if (qDone) { nextQ(); return; }
+  const q = grammarData[qIdx];
+  const fb = document.getElementById('fbBox');
+  let isCorrect = false;
+
+  if (q.fill) {
+    const inp = document.getElementById('fillInp');
+    if (!inp || !inp.value.trim()) return;
+    isCorrect = inp.value.trim().toLowerCase() === q.correct_answer.toLowerCase();
+    inp.classList.add(isCorrect ? 'correct' : 'wrong');
+    inp.disabled = true;
+  } else {
+    if (selectedOpt < 0) return;
+    isCorrect = selectedOpt === q.correct;
+    document.querySelectorAll('.opt-btn').forEach((b,i) => {
+      b.classList.add('disabled');
+      b.classList.remove('selected');
+      if (i===q.correct) b.classList.add('correct');
+      else if (i===selectedOpt && !isCorrect) b.classList.add('wrong');
+    });
+  }
+
+  answered[qIdx] = isCorrect;
+  if (isCorrect) gCorrect++;
+  gTotal++;
+  qDone = true;
+
+  fb.className = 'feedback-box show ' + (isCorrect ? 'correct' : 'wrong');
+  fb.innerHTML = `<span class="fb-answer">${isCorrect ? '✓ 正确！' : `✗ 正确答案：${q.fill ? q.correct_answer : q.options[q.correct]}`}</span>
+    ${q.feedback}<br><span class="fb-tip">💡 ${q.tip}</span>`;
+
+  renderDots(); updateProgress();
+  const mainBtn = document.getElementById('mainBtn');
+  mainBtn.textContent = qIdx < grammarData.length-1 ? '下一题 →' : '查看结果';
+  mainBtn.onclick = nextQ;
+}
+
+function skipQ() {
+  answered[qIdx] = false; qDone = false;
+  renderDots(); nextQ();
+}
+
+function nextQ() {
+  qIdx++;
+  if (qIdx >= grammarData.length) { switchTab('stats'); return; }
+  selectedOpt = -1; qDone = false;
+  renderQ();
+}
+
+function showFinish() {
+  document.getElementById('gCard').innerHTML = `
+    <div class="finish-screen">
+      <div class="finish-emoji">${gCorrect >= 6 ? '🎉' : gCorrect >= 4 ? '👍' : '💪'}</div>
+      <div class="finish-title">${gCorrect >= 6 ? 'Ausgezeichnet！优秀！' : gCorrect >= 4 ? 'Gut gemacht！不错！' : 'Weiter üben！继续加油！'}</div>
+      <div class="finish-sub">语法练习完成 · 答对 ${gCorrect} / ${grammarData.length} 题</div>
+      <button class="btn-restart" onclick="restartGrammar()">重新练习</button>
+    </div>`;
+  document.getElementById('gTags').innerHTML = '';
+  document.getElementById('gDots').innerHTML = '';
+  document.querySelector('.action-row').style.display = 'none';
+}
+
+function restartGrammar() {
+  document.querySelector('.action-row').style.display = 'flex';
+  initGrammar();
+}
+
+// ── Stats ──
+function renderStats() {
+  const allCards = Object.values(vocabData).flat().length;
+  const knownCount = Object.values(knownCards).filter(v=>v===true).length;
+  document.getElementById('st-v').textContent = knownCount;
+  document.getElementById('st-g').textContent = gCorrect;
+  document.getElementById('st-a').textContent = gTotal > 0 ? Math.round(gCorrect/gTotal*100)+'%' : '—';
+
+  document.getElementById('vocabBars').innerHTML = Object.entries(vocabData).map(([s,words]) => {
+    const k = words.filter((_,i) => knownCards[`${s}-${i}`]===true).length;
+    const pct = Math.round(k/words.length*100);
+    return `<div class="progress-item">
+      <div class="progress-item-top"><span class="progress-item-name">${s}</span><span class="progress-item-val">${k}/${words.length}</span></div>
+      <div class="progress-track2"><div class="progress-bar2" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+
+  const types = [...new Set(grammarData.map(q=>q.type))];
+  document.getElementById('grammarCov').innerHTML = types.map(t => {
+    const qs = grammarData.filter(q=>q.type===t);
+    const done = qs.filter(q => answered[grammarData.indexOf(q)] !== null).length;
+    return `<div class="coverage-item">
+      <span class="coverage-name">${t}</span>
+      <span class="coverage-badge ${done>0?'badge-done':'badge-pending'}">${done}/${qs.length} 完成</span>
+    </div>`;
+  }).join('');
+}
+
+// ── Progress ──
+function updateProgress() {
+  const allCards = Object.values(vocabData).flat().length;
+  const k = Object.values(knownCards).filter(v=>v===true).length;
+  const gPct = gTotal > 0 ? (gCorrect/gTotal)*30 : 0;
+  const vPct = (k/allCards)*70;
+  const total = Math.min(100, Math.round(vPct+gPct));
+  document.getElementById('progressFill').style.width = total+'%';
+  document.getElementById('progressPct').textContent = total+'%';
+}
+
+// ── Tab Switch ──
+function switchTab(tab) {
+  ['vocab','grammar','stats'].forEach(t => {
+    document.getElementById('sec-'+t).classList.toggle('active', t===tab);
+    document.getElementById('nav-'+t).classList.toggle('active', t===tab);
+  });
+  if (tab==='stats') renderStats();
+}
+
+// Init
+document.addEventListener("DOMContentLoaded", function() {
+  initVocab();
+  initGrammar();
+  renderDots();
+});
+</script>
+</body>
+</html>
